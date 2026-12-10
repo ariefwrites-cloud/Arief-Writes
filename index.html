@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arief Writes</title>
+  <script>
+    (function () {
+      const targetGitHubUrl = "https://ariefwrites-cloud.github.io/Arief-Writes/store.html";
+      const isInstagram = /Instagram/i.test(navigator.userAgent || "");
+      const currentCleanUrl = window.location.origin + window.location.pathname;
+      const targetCleanUrl = targetGitHubUrl.split("?")[0];
+
+      // Skip the landing card when already opened outside Instagram
+      if (!isInstagram && currentCleanUrl !== targetCleanUrl) {
+        window.location.replace(targetGitHubUrl);
+      }
+    })();
+  </script>
   <style>
     :root {
       --bg: #f8f5ee;
@@ -107,7 +120,7 @@
 
     <a
       class="btn-primary"
-      href="https://ariefwrites-cloud.github.io/Arief-Writes/"
+      href="https://ariefwrites-cloud.github.io/Arief-Writes/store.html"
       target="_blank"
       rel="noopener noreferrer"
     >
