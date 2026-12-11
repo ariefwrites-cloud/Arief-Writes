@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+:root { --bg:#FBF6EA; --fg:#2B2A26; --muted:#7A7062; --line:#EADFCB; --card:#FFFFFF; --accent:#2E5E6E; --accent-fg:#FFFFFF; --warn:#A8402A; --sun:#FDE9A7; --warm-fg:#2E5E6E; --teal:#669294; --coral:#C2462E; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#1B1915; --fg:#F6EFE1; --muted:#B8AD98; --line:#3E372C; --card:#2A2620; --accent:#8CC3CB; --accent-fg:#1B1915; --warn:#E8956E; --sun:#4A4226; --warm-fg:#F6EFE1; --teal:#7FB0B2; --coral:#E8775E; color-scheme: dark; }
+}
+body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif; line-height:1.47; letter-spacing:-0.01em; -webkit-font-smoothing:antialiased; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-bottom:2.5rem; }
+.wrap { max-width:960px; margin:0 auto; }
+header { padding-block:2.5rem 1.5rem; }
+.eyebrow { font-size:0.8125rem; font-weight:600; color:var(--accent); margin:0 0 0.5rem; }
+h1 { font-size:clamp(1.75rem,5vw,2.5rem); line-height:1.1; letter-spacing:-0.03em; font-weight:700; margin:0 0 0.5rem; text-wrap:balance; }
+.byline { color:var(--muted); margin:0; }
+.back { display:inline-block; margin-top:0.75rem; color:var(--accent); font-weight:500; text-decoration:none; }
+.en { display:block; color:var(--muted); opacity:0.7; font-size:0.8125em; font-weight:400; line-height:1.35; margin-top:0.1rem; }
+.layout { display:grid; gap:1.5rem; grid-template-columns:1fr; }
+@media (min-width:760px) { .layout { grid-template-columns:1.4fr 1fr; align-items:start; } }
+.card { background:var(--card); border-radius:18px; padding:1.75rem; min-width:0; box-shadow:0 2px 12px rgba(0,0,0,0.05); }
+.summary { position:sticky; top:calc(env(safe-area-inset-top,0px) + 1rem); }
+.tabs { display:flex; gap:0.25rem; background:var(--card); border-radius:14px; padding:0.25rem; margin:0 0 1.5rem; box-shadow:0 2px 12px rgba(0,0,0,0.05); }
+.tab { flex:1 1 0; border:0; background:transparent; color:var(--fg); font:inherit; font-weight:500; font-size:0.95rem; padding:0.6rem 0.5rem; border-radius:11px; cursor:pointer; line-height:1.25; }
+.tab .en { color:inherit; opacity:0.75; font-size:0.75rem; font-weight:400; }
+.tab.active { background:var(--accent); color:var(--accent-fg); }
+h2 { font-size:1.25rem; font-weight:600; letter-spacing:-0.02em; margin:0 0 1.25rem; }
+h2 .en { font-size:0.75em; font-weight:400; }
+h2.sub { font-size:1rem; margin-top:1.75rem; }
+.row { display:grid; gap:1rem; grid-template-columns:1fr; }
+@media (min-width:520px) { .row { grid-template-columns:1fr 1fr; } }
+.field { display:grid; gap:0.35rem; margin-bottom:1rem; }
+label, .legend { font-size:0.875rem; font-weight:500; }
+label .en { font-size:0.8125rem; }
+.req { color:var(--warn); }
+.hint { color:var(--muted); font-size:0.8125rem; margin:0 0 1rem; }
+.hint .en { font-size:0.75rem; }
+input, select, textarea { font:inherit; color:var(--fg); background:var(--bg); border:1px solid transparent; border-radius:12px; padding:0.7rem 0.8rem; width:100%; box-sizing:border-box; }
+input[type="file"] { padding:0.6rem; }
+input:focus, select:focus, textarea:focus { border-color:var(--accent); outline:none; }
+textarea { min-height:6rem; resize:vertical; }
+dl { display:grid; grid-template-columns:1fr auto; gap:0.5rem 1rem; margin:0 0 1rem; font-variant-numeric:tabular-nums; }
+dt { color:var(--muted); font-size:0.9rem; }
+dt .en { font-size:0.75rem; }
+dd { margin:0; text-align:right; font-size:0.9rem; }
+.total dt { color:var(--fg); font-weight:600; }
+.total dd { font-size:1.75rem; font-weight:600; letter-spacing:-0.02em; }
+.note { color:var(--muted); font-size:0.8125rem; margin:1rem 0 0; }
+.note .en { font-size:0.75rem; }
+.warn { color:var(--warn); font-size:0.875rem; min-height:1.2em; margin:0 0 0.75rem; }
+.warn .en { font-size:0.8125rem; }
+.btn { display:block; width:100%; text-align:center; background:var(--coral); color:#FFFFFF; border:0; border-radius:980px; padding:0.85rem 1rem; font:inherit; font-size:1.0625rem; font-weight:500; cursor:pointer; text-decoration:none; box-sizing:border-box; }
+.btn .en { color:#FFFFFF; opacity:0.85; font-size:0.8125rem; font-weight:400; }
+.btn:disabled { opacity:0.5; cursor:default; }
+.btn.ghost { background:transparent; color:var(--accent); border:1px solid var(--line); }
+.btn.ghost .en { color:var(--muted); }
+.pay-box { background:var(--bg); border-radius:14px; padding:0.9rem 1rem; margin-bottom:1rem; font-size:0.9rem; }
+.pay-box .en { font-size:0.8rem; }
+.pay-row { margin-bottom:0.8rem; }
+.pay-row:last-child { margin-bottom:0; }
+.pay-row strong { display:block; font-size:1.05rem; margin-top:0.15rem; word-break:break-word; }
+.pay-val { display:flex; align-items:center; flex-wrap:wrap; gap:0.25rem 0.5rem; }
+.pay-val strong { display:inline; font-size:1.1rem; }
+.stack { display:block; }
+.pay-tabs { margin:0 0 1rem; }
+.pay-tabs[hidden] { display:none; }
+.stack .bi { display:block; }
+.copy { margin-left:0.5rem; font:inherit; font-size:0.8125rem; font-weight:500; color:var(--accent); background:none; border:0; cursor:pointer; }
+.pending { background:var(--bg); border-radius:14px; padding:0.9rem 1rem; margin-bottom:1rem; font-size:0.9rem; color:var(--warn); font-weight:500; }
+.pending .en { font-size:0.8rem; font-weight:400; }
+.qris { text-align:center; }
+.qris-title { font-weight:600; margin:0 0 0.5rem; }
+.qris img { width:min(16rem,100%); height:auto; border-radius:12px; display:block; margin:0.5rem auto; }
+.qris-note { color:var(--muted); font-size:0.8125rem; margin:0.5rem 0; }
+.qris-note .en { font-size:0.75rem; }
+.btn-link { display:inline-block; color:var(--accent); font-weight:500; text-decoration:none; }
+.status-box { background:var(--bg); border-radius:14px; padding:1rem; margin-top:1.25rem; font-size:0.9rem; }
+.hero-status { background:var(--sun); color:var(--warm-fg); border-radius:16px; padding:1.1rem 1.2rem; }
+.hs-greet { font-size:0.95rem; font-weight:600; }
+.hs-title { font-size:1.25rem; font-weight:700; letter-spacing:-0.02em; margin-top:0.25rem; }
+.hs-desc { font-size:0.92rem; margin-top:0.35rem; }
+.hero-status .en { opacity:0.75; }
+.steps { list-style:none; padding:0; margin:1.25rem 0 1rem; display:grid; gap:0.1rem; }
+.step { display:flex; gap:0.75rem; align-items:flex-start; padding:0.35rem 0; font-size:0.95rem; color:var(--muted); }
+.step.done, .step.now { color:var(--fg); }
+.step .en { font-size:0.75rem; }
+.dot { flex:none; width:1.6rem; height:1.6rem; border-radius:50%; border:2px solid var(--line); display:grid; place-items:center; font-size:0.78rem; font-weight:600; }
+.step.done .dot { background:var(--teal); border-color:var(--teal); color:#fff; }
+.step.now .dot { border-color:var(--coral); color:var(--coral); }
+.thanks { text-align:center; padding:0.25rem 0 0; }
+.thanks-emoji { font-size:2.5rem; line-height:1; }
+.thanks h3 { font-size:1.5rem; font-weight:700; letter-spacing:-0.02em; margin:0.75rem 0 0.1rem; }
+.thanks h3 .en { font-size:0.8125rem; font-weight:400; }
+.thanks .lead { margin:0.75rem 0 0; }
+.thanks .btn { margin-top:1.25rem; }
+.warm-card { background:var(--sun); color:var(--warm-fg); border-radius:16px; padding:1rem 1.1rem; text-align:left; margin:1.25rem 0 0; }
+.warm-card .en { opacity:0.75; }
+.thanks-note { text-align:left; margin:1rem 0 0; font-size:0.9rem; }
+.resume-link { text-align:center; margin:1.25rem 0 0; }
+.link-btn { background:none; border:0; color:var(--accent); font:inherit; font-weight:500; cursor:pointer; padding:0.4rem; }
+.link-btn .en { font-size:0.75rem; color:var(--muted); opacity:1; }
+.pending-banner { display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--sun); color:var(--warm-fg); border-radius:16px; padding:1rem 1.2rem; margin-bottom:1.5rem; }
+.pending-banner .en { opacity:0.75; }
+.pb-title { font-weight:700; }
+.pb-id { font-size:0.9rem; margin-top:0.2rem; }
+.btn-small { background:var(--coral); color:#fff; border:0; border-radius:980px; padding:0.6rem 1.1rem; font:inherit; font-weight:600; cursor:pointer; }
+.btn-small .en { color:#fff; opacity:0.85; font-size:0.75rem; font-weight:400; }
+.check-icon { width:56px; height:56px; display:block; margin:0 auto; }
+/* cart */
+.cart-line { display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:0.9rem; align-items:start; padding:0.9rem 0; border-top:1px solid var(--line); }
+.cart-line:first-child { border-top:0; padding-top:0; }
+.cart-img { width:56px; height:80px; object-fit:cover; border-radius:6px; background:var(--bg); display:block; }
+.cart-name { font-weight:600; font-size:0.95rem; }
+.cart-ed { color:var(--muted); font-size:0.85rem; }
+.cart-price { color:var(--muted); font-size:0.85rem; margin-top:0.2rem; font-variant-numeric:tabular-nums; }
+.cart-side { display:grid; justify-items:end; gap:0.4rem; }
+.qty { display:inline-flex; align-items:center; background:var(--bg); border-radius:980px; padding:0.2rem; }
+.qty button { width:2rem; height:2rem; border:0; border-radius:50%; background:transparent; color:var(--fg); font:inherit; font-size:1.1rem; cursor:pointer; }
+.qty button:disabled { opacity:0.35; cursor:default; }
+.qty span { min-width:2rem; text-align:center; font-weight:600; font-variant-numeric:tabular-nums; }
+.cart-sub { font-weight:600; font-size:0.95rem; font-variant-numeric:tabular-nums; }
+.rm { border:0; background:none; color:var(--warn); font:inherit; font-size:0.8125rem; cursor:pointer; padding:0; }
+.sum-lines { font-size:0.875rem; color:var(--muted); margin:0 0 1rem; padding:0; list-style:none; }
+.sum-lines li { display:flex; justify-content:space-between; gap:0.75rem; padding:0.2rem 0; }
+.empty { text-align:center; padding:1rem 0; }
+.empty p { color:var(--muted); margin:0 0 1rem; }
+.empty .en { font-size:0.8rem; }
+[hidden] { display:none !important; }
+.email-loading { position:fixed; inset:0; z-index:100; background:var(--bg); display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--muted); font-size:15px; }
+.email-loading[hidden] { display:none; }
+.sd-hint { color:var(--muted); font-size:0.9rem; margin:0 0 1rem; }
+.kv { margin:0 0 0.9rem; }
+.kv strong { display:block; font-size:1.05rem; margin-top:0.15rem; word-break:break-word; }
+.hs-desc strong { display:block; margin:0.35rem 0; font-size:1rem; word-break:break-all; }
+.hs-desc .stack { margin:0; }
+.qris-note strong { display:block; font-size:1.05rem; margin:0.35rem 0; }
+.qris-note .stack { margin:0; }
+.stack + .stack { margin-top:0.35rem; }
+.field textarea { font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:0.6rem 0.75rem; min-height:90px; width:100%; box-sizing:border-box; resize:vertical; }
+.sd-status { background:var(--bg); border-radius:14px; padding:1rem 1.1rem; margin-top:1rem; font-size:0.92rem; }
+.sd-status p { margin:0 0 0.45rem; }
+.sd-steps { list-style:none; padding:0; margin:0.7rem 0; display:grid; gap:0.35rem; font-size:0.9rem; color:var(--muted); }
+.sd-step { display:flex; gap:0.5rem; align-items:center; }
+.sd-step.done, .sd-step.now { color:var(--fg); }
+.sd-dot { flex:none; width:1.4rem; height:1.4rem; border-radius:50%; border:2px solid var(--line); display:grid; place-items:center; font-size:0.75rem; font-weight:600; }
+.sd-step.done .sd-dot { background:var(--teal); border-color:var(--teal); color:#fff; }
+.sd-step.now .sd-dot { border-color:var(--coral); color:var(--coral); }
+.sd-link { display:block; text-align:center; margin-top:0.75rem; }
+#sd-tr-pay { margin-top:0.75rem; }
+#sd-tr-desc { margin-top:0.35rem; }
+</style>
+</head>
+<body>
+<div class="email-loading" id="email-loading" hidden><div>Memuat pesanan Anda…<br><span style="opacity:.7;font-size:13px">Loading your order…</span></div></div>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Pemesanan · Checkout <span class="en">Order · Checkout</span></p>
+    <h1 id="page-title">Keranjang &amp; pembayaran <span class="en">Bag &amp; payment</span></h1>
+    <p class="byline" id="byline"></p>
+    <a class="back" id="back-shop" href="#" data-tx="cart_shop_link"></a>
+  </header>
+
+  <nav class="tabs" id="main-tabs" role="tablist" aria-label="Menu">
+    <button type="button" class="tab active" data-main="order" aria-selected="true"><span class="bi">Keranjang &amp; pembayaran</span><span class="en">Bag &amp; payment</span></button>
+    <button type="button" class="tab" data-main="track" aria-selected="false"><span class="bi">Lacak pesanan</span><span class="en">Track order</span></button>
+    <button type="button" class="tab" data-main="ask" aria-selected="false"><span class="bi">Tanya</span><span class="en">Ask</span></button>
+  </nav>
+
+  <div id="pane-order">
+    <div id="pending-banner" class="pending-banner" hidden>
+      <div>
+        <div class="pb-title">Pesanan Anda belum dibayar <span class="en">Your order is still unpaid</span></div>
+        <div class="pb-id">Nomor pesanan: <strong id="pending-id"></strong> <span class="en">Order number</span></div>
+      </div>
+      <button class="btn-small" id="pending-go" type="button">
+        <span class="bi">Lanjutkan pembayaran</span><span class="en">Continue to payment</span>
+      </button>
+    </div>
+
+    <section id="empty-view" class="card" hidden>
+      <div class="empty">
+        <p data-tx="bag_empty"></p>
+        <a class="btn" id="empty-shop" href="#" data-tx="cart_back"></a>
+      </div>
+    </section>
+
+    <div id="order-view" class="layout">
+      <section class="card">
+        <h2 data-tx="cart_title"></h2>
+        <p class="warn" id="cart-warn" role="status" aria-live="polite"></p>
+        <div id="cart-lines"></div>
+
+        <h2 class="sub" data-tx="cart_buyer"></h2>
+        <p class="hint"><span class="req">*</span> wajib diisi <span class="en">required</span></p>
+        <form id="order" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="name">Nama lengkap <span class="req">*</span><span class="en">Full name</span></label>
+              <input id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="req">*</span><span class="en">Email</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="phone">No. WhatsApp <span class="req">*</span><span class="en">WhatsApp number</span></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required>
+            </div>
+            <div class="field">
+              <label for="province">Provinsi tujuan <span class="req">*</span><span class="en">Destination province</span></label>
+              <select id="province" name="province" required>
+                <option value="">Memuat provinsi · Loading provinces…</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="city">Kota / kabupaten <span class="req">*</span><span class="en">City / regency</span></label>
+              <select id="city" name="city" disabled required>
+                <option value="">Pilih provinsi dahulu · Select province first</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="district">Kecamatan <span class="req">*</span><span class="en">District</span></label>
+              <select id="district" name="district" disabled required>
+                <option value="">Pilih kota dahulu · Select city first</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="village">Kelurahan / desa <span class="req">*</span><span class="en">Sub-district / village</span></label>
+              <select id="village" name="village" disabled required>
+                <option value="">Pilih kecamatan dahulu · Select district first</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="address">Alamat lengkap (nama jalan, no. rumah, RT/RW, kode pos) <span class="req">*</span><span class="en">Full address (street, house number, RT/RW, postal code)</span></label>
+              <textarea id="address" name="address" autocomplete="street-address" placeholder="Contoh: Jl. Melati No. 10, RT 02/RW 05, 40123" required></textarea>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="card summary" aria-labelledby="sum-title">
+        <h2 id="sum-title" data-tx="cart_summary"></h2>
+        <ul class="sum-lines" id="sum-lines"></ul>
+        <dl>
+          <dt data-tx="cart_subtotal"></dt><dd id="s-sub">—</dd>
+          <dt data-tx="cart_shipping"></dt><dd id="s-ship">Pilih alamat</dd>
+          <dt class="total" data-tx="cart_total"></dt><dd class="total" id="s-total">—</dd>
+        </dl>
+        <p class="warn" id="warn" role="status" aria-live="polite"></p>
+        <button class="btn" id="submit" type="submit" form="order" data-tx="cart_place">
+          <span class="bi">Pesan sekarang</span><span class="en">Place order</span>
+        </button>
+        <p class="note" data-tx="cart_note"></p>
+      </aside>
+    </div>
+
+    <div id="resume-link" class="resume-link">
+      <button type="button" class="link-btn" id="resume-open" aria-expanded="false">
+        <span class="bi">Sudah pesan? Lanjutkan pembayaran</span><span class="en">Already ordered? Continue to payment</span>
+      </button>
+    </div>
+    <section id="resume-box" class="card" hidden>
+      <h2>Lanjutkan pembayaran <span class="en">Continue to payment</span></h2>
+      <p class="hint">Masukkan nomor pesanan dan email yang Anda gunakan saat memesan.
+        <span class="en">Enter the order number and the email you used when ordering.</span></p>
+      <div class="row">
+        <div class="field">
+          <label for="resume-id">Nomor pesanan <span class="en">Order number</span></label>
+          <input id="resume-id" placeholder="PO-20261121-XXXX" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="resume-email">Email <span class="en">Email</span></label>
+          <input id="resume-email" type="email" autocomplete="email">
+        </div>
+      </div>
+      <button class="btn" id="resume-btn" type="button">
+        <span class="bi">Lanjutkan</span><span class="en">Continue</span>
+      </button>
+      <p class="warn" id="resume-warn" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="done" class="card" hidden>
+      <div id="pay-part">
+        <h2 data-tx="pay_title"></h2>
+        <p class="pending" data-tx="pay_pending"></p>
+        <div class="kv"><span class="stack" data-txi="pay_order_no"></span><strong id="done-id"></strong></div>
+        <div class="kv"><span class="stack" data-txi="pay_total"></span><strong id="done-total"></strong></div>
+
+        <div class="tabs pay-tabs" id="pay-tabs" hidden>
+          <button type="button" class="tab active" data-pay="bank"><span class="stack"><span class="bi">Transfer bank</span><span class="en">Bank transfer</span></span></button>
+          <button type="button" class="tab" data-pay="qris"><span class="stack"><span class="bi">QRIS</span><span class="en">QRIS</span></span></button>
+        </div>
+        <div class="pay-box" id="bank-box">
+          <div class="pay-row"><span class="stack" data-txi="pay_bank"></span><strong id="bank-name"></strong></div>
+          <div class="pay-row"><span class="stack" data-txi="pay_account"></span><span class="pay-val"><strong id="bank-number"></strong><button type="button" class="copy" id="copy-btn">Salin · Copy</button></span></div>
+          <div class="pay-row"><span class="stack" data-txi="pay_holder"></span><strong id="bank-holder"></strong></div>
+        </div>
+
+        <div class="pay-box qris" id="qris-box" hidden>
+          <p class="qris-title" data-tx="pay_qris"></p>
+          <img id="qris-img" alt="Kode QRIS pembayaran" hidden>
+          <div class="qris-note"><span class="stack" data-txi="pay_qris_before"></span><strong id="qris-total"></strong><span class="stack" data-txi="pay_qris_after"></span></div>
+          <a class="btn-link stack" id="qris-download" target="_blank" rel="noopener" data-txi="pay_qris_dl"></a>
+        </div>
+
+        <div id="proof-form">
+          <div class="field">
+            <label for="proof"><span data-txi="pay_proof_label"></span> <span class="req">*</span></label>
+            <input id="proof" type="file" accept="image/jpeg,image/png,application/pdf">
+          </div>
+          <button class="btn" id="proof-btn" type="button" data-tx="pay_proof_send"></button>
+          <p class="warn" id="proof-warn" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div id="thanks" class="thanks" hidden>
+        <div class="thanks-emoji"><svg class="check-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#C2462E"/><path d="M19 33 L28 42 L45 23" fill="none" stroke="#FBF6EA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3 id="th-title"></h3>
+        <div class="warm-card">
+          <div class="hs-title" id="th-status"></div>
+          <div class="hs-desc"><span class="stack" data-txi="thanks_receipt_before"></span><strong id="th-email"></strong><span class="stack" data-txi="thanks_receipt_after"></span></div>
+        </div>
+        <p class="thanks-note" data-tx="thanks_note"></p>
+        <button class="btn" id="th-track" type="button" data-tx="thanks_track"></button>
+        <a class="btn ghost" id="th-shop" href="#" style="margin-top:0.75rem" data-tx="cart_back"></a>
+      </div>
+    </section>
+  </div>
+
+  <section id="pane-track" class="card" hidden>
+    <h2 data-tx="panel_track_title"></h2>
+    <p class="sd-hint" data-tx="panel_track_hint"></p>
+    <div class="row">
+      <div class="field">
+        <label for="sd-track-id"><span data-tx="panel_lbl_id"></span></label>
+        <input id="sd-track-id" autocomplete="off" placeholder="PO-20261121-XXXX">
+      </div>
+      <div class="field">
+        <label for="sd-track-email"><span data-tx="panel_lbl_email"></span></label>
+        <input id="sd-track-email" type="email" autocomplete="email">
+      </div>
+    </div>
+    <button class="btn" id="sd-track-btn" type="button" data-tx="msg_checkStatus"></button>
+    <p class="warn" id="sd-track-warn" role="status" aria-live="polite"></p>
+    <div id="sd-track-result" class="sd-status" hidden>
+      <p><strong id="sd-tr-greet"></strong></p>
+      <p><strong id="sd-tr-title"></strong></p>
+      <p id="sd-tr-desc"></p>
+      <ol class="sd-steps" id="sd-tr-steps"></ol>
+      <p id="sd-tr-info"></p>
+      <p id="sd-tr-resi"></p>
+      <button class="btn" id="sd-tr-pay" type="button" hidden data-tx="panel_pay_btn"></button>
+      <a class="sd-link" id="sd-tr-courier" target="_blank" rel="noopener" hidden></a>
+    </div>
+  </section>
+
+  <section id="pane-ask" class="card" hidden>
+    <h2 data-tx="panel_ask_title"></h2>
+    <p class="sd-hint" data-tx="panel_ask_hint"></p>
+    <div id="sd-ask-form">
+      <div class="row">
+        <div class="field">
+          <label for="sd-ask-name"><span data-tx="panel_lbl_name"></span></label>
+          <input id="sd-ask-name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="sd-ask-email"><span data-tx="panel_lbl_email"></span></label>
+          <input id="sd-ask-email" type="email" autocomplete="email">
+        </div>
+      </div>
+      <div class="field">
+        <label for="sd-ask-id"><span data-tx="panel_lbl_id"></span></label>
+        <input id="sd-ask-id" autocomplete="off" placeholder="PO-20261121-XXXX">
+      </div>
+      <div class="field">
+        <label for="sd-ask-q"><span data-tx="panel_lbl_question"></span></label>
+        <textarea id="sd-ask-q"></textarea>
+      </div>
+      <button class="btn" id="sd-ask-btn" type="button" data-tx="panel_ask_send"></button>
+      <p class="warn" id="sd-ask-warn" role="status" aria-live="polite"></p>
+    </div>
+    <p id="sd-ask-done" class="sd-status" hidden data-tx="panel_ask_done"></p>
+  </section>
+</div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbzfRjnyMIEKcGAMvxqxSb7-KCNXbGLx7pa5drbzwJEzpT_BFxtHXc3Ab3CF3hiMIP8Sug/exec";
+const HAS_NATIVE_GAS = typeof google !== "undefined" && google.script && google.script.run && !google.script.run._isShim;
+
+if (!HAS_NATIVE_GAS) {
+  function makeRunner(handlers) {
+    return new Proxy({}, {
+      get(_, fnName) {
+        if (fnName === "withSuccessHandler") {
+          return cb => makeRunner({ ...handlers, onSuccess: cb });
+        }
+        if (fnName === "withFailureHandler") {
+          return cb => makeRunner({ ...handlers, onFailure: cb });
+        }
+        return (...args) => {
+          fetch(GAS_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "rpc", fn: fnName, args: args })
+          })
+            .then(r => r.json())
+            .then(res => {
+              if (!res || res.ok === false) {
+                const err = new Error((res && res.error) || "Server error");
+                if (handlers.onFailure) handlers.onFailure(err);
+                return;
+              }
+              if (handlers.onSuccess) handlers.onSuccess(res.result);
+            })
+            .catch(err => {
+              if (handlers.onFailure) handlers.onFailure(err);
+            });
+        };
+      }
+    });
+  }
+  window.google = window.google || {};
+  window.google.script = window.google.script || {};
+  window.google.script.run = Object.assign(makeRunner({}), { _isShim: true });
+}
+
+(async function bootCheckout() {
+  const urlParams = new URLSearchParams(location.search);
+  let CFG, PRE;
+
+  if (HAS_NATIVE_GAS) {
+    CFG = <?!= cfg ?>;
+    PRE = <?!= pre ?>;
+  } else {
+    const q = new URLSearchParams({
+      action: "checkoutConfig",
+      cart: urlParams.get("cart") || "",
+      o: urlParams.get("o") || "",
+      e: urlParams.get("e") || "",
+      v: urlParams.get("v") || ""
+    });
+    const resp = await fetch(GAS_URL + "?" + q.toString());
+    const payload = await resp.json();
+    CFG = payload.cfg || {};
+    PRE = payload.pre || {};
+    if (!CFG.cartRaw && urlParams.get("cart")) {
+      CFG.cartRaw = urlParams.get("cart");
+    }
+  }const $ = id => document.getElementById(id);
+const form = $("order");
+const BAG_KEY = "arief_shop_bag";   // the same bag the shop uses (same browser, same web app)
+const PENDING_KEY = "pesanan_aktif";
+const CART_MAX_QTY = 20, CART_MAX_LINES = 10;
+const rupiah = n => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
+const clean = v => String(v == null ? "" : v).trim();
+const SHOP_BASE = (CFG.shopUrl || "").split("#")[0];
+const shopWith = q => SHOP_BASE + "?s=toko&" + q;
+
+// Wording comes from the spreadsheet (Atur tulisan keranjang & pembayaran)
+const TX = key => CFG.texts[key] || [key, key];
+const MSG = {
+  name: ["Mohon isi nama lengkap.", "Please enter your full name."],
+  email: ["Mohon isi email yang valid.", "Please enter a valid email."],
+  phone: ["Mohon isi nomor WhatsApp yang valid.", "Please enter a valid WhatsApp number."],
+  province: ["Mohon pilih provinsi.", "Please choose a province."],
+  city: ["Mohon isi kota atau kabupaten.", "Please enter your city or regency."],
+  district: ["Mohon pilih kecamatan.", "Please choose a district."],
+  village: ["Mohon pilih kelurahan atau desa.", "Please choose a sub-district or village."],
+  address: ["Mohon isi alamat lengkap.", "Please enter your full address."],
+  wait: ["Mohon tunggu ongkos kirim selesai dihitung.", "Please wait for shipping fee calculation."],
+  proofMissing: ["Mohon pilih file bukti transfer terlebih dahulu.", "Please choose your transfer proof file first."],
+  proofType: ["File harus JPG, PNG, atau PDF.", "The file must be JPG, PNG or PDF."],
+  proofSize: ["File terlalu besar (maks 5 MB).", "File is too large (max 5 MB)."],
+  sending: ["Mengirim…", "Sending…"],
+  resumeGo: ["Lanjutkan", "Continue"],
+  copy: ["Salin · Copy", "Salin · Copy"],
+  copied: ["Tersalin · Copied", "Tersalin · Copied"],
+  copyManual: ["Pilih & salin · Select & copy", "Select & copy"]
+};
+
+function setMsg(el, id, en) {
+  el.textContent = "";
+  const a = document.createElement("span"); a.className = "bi"; a.textContent = id;
+  const b = document.createElement("span"); b.className = "en"; b.textContent = en;
+  el.append(a, b);
+}
+function setPair(el, pair) { setMsg(el, pair[0], pair[1]); }
+function firstName(name) { return String(name || "").trim().split(/\s+/)[0] || ""; }
+
+// Fills every wording slot on the page from the spreadsheet texts
+function applyWording() {
+  document.querySelectorAll("[data-tx]").forEach(el => setPair(el, TX(el.dataset.tx)));
+  document.querySelectorAll("[data-txi]").forEach(el => {
+    // Every bilingual label: Indonesian on its own line, English under it in a smaller muted line
+    const p = TX(el.dataset.txi);
+    el.classList.add("stack");
+    el.textContent = "";
+    const a = document.createElement("span"); a.className = "bi"; a.textContent = p[0];
+    const b = document.createElement("span"); b.className = "en"; b.textContent = p[1];
+    el.append(a, b);
+  });
+}
+applyWording();
+
+// ----- the bag (same format as the shop: [{k, q}]) -----
+const PRODUCTS = {};
+(CFG.catalog || []).forEach(p => { if (p.param && !PRODUCTS[p.param]) PRODUCTS[p.param] = p; });
+function productOk(p) { return !!p && p.status !== "Habis" && p.price > 0; }
+function encodeCart(list) {
+  return btoa(JSON.stringify(list.map(x => ({ k: x.k, q: x.q }))))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeCart(raw) {
+  try {
+    const b64 = String(raw).replace(/-/g, "+").replace(/_/g, "/");
+    const list = JSON.parse(atob(b64 + "===".slice((b64.length + 3) % 4)));
+    return Array.isArray(list) ? list : null;
+  } catch (_) { return null; }
+}
+function bagLoad() {
+  try { const l = JSON.parse(localStorage.getItem(BAG_KEY) || "[]"); return Array.isArray(l) ? l : []; } catch (_) { return []; }
+}
+function bagSave() { try { localStorage.setItem(BAG_KEY, JSON.stringify(cart)); } catch (_) {} }
+
+// Keeps only products that can still be bought, merges repeats and applies the limits
+let bagDropped = false;
+function tidy(list) {
+  const q = {}, order = [];
+  (list || []).forEach(x => {
+    const k = clean(x && x.k);
+    const n = Math.floor(Number(x && x.q));
+    if (!k || !(n >= 1) || !productOk(PRODUCTS[k])) { bagDropped = true; return; }
+    if (!q[k]) { q[k] = 0; order.push(k); }
+    q[k] = Math.min(CART_MAX_QTY, q[k] + n);
+  });
+  return order.slice(0, CART_MAX_LINES).map(k => ({ k: k, q: q[k] }));
+}
+
+let cart = [];
+(function initCart() {
+  const incoming = CFG.cartRaw ? decodeCart(CFG.cartRaw) : null;
+  cart = tidy(incoming || bagLoad());
+  if (CFG.cartRaw) {
+    bagSave();
+    try {
+      const p = new URLSearchParams(location.search); p.delete("cart");
+      const qs = p.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+    } catch (_) {}
+  }
+})();
+
+function totals() {
+  let qty = 0, sub = 0;
+  cart.forEach(x => { const p = PRODUCTS[x.k]; qty += x.q; sub += p.price * x.q; });
+  return { qty: qty, subtotal: sub };
+}
+
+function renderCart() {
+  const box = $("cart-lines");
+  box.textContent = "";
+  const sum = $("sum-lines");
+  sum.textContent = "";
+  cart.forEach(x => {
+    const p = PRODUCTS[x.k];
+    const line = document.createElement("div");
+    line.className = "cart-line";
+    if (p.cover) { const im = document.createElement("img"); im.className = "cart-img"; im.src = p.cover; im.alt = ""; line.append(im); }
+    else line.append(document.createElement("span"));
+    const info = document.createElement("div");
+    const name = document.createElement("div"); name.className = "cart-name"; name.textContent = p.title;
+    info.append(name);
+    if (p.edition && p.edition[0]) {
+      const ed = document.createElement("div"); ed.className = "cart-ed"; ed.textContent = p.edition[0];
+      info.append(ed);
+    }
+    const price = document.createElement("div"); price.className = "cart-price"; price.textContent = rupiah(p.price) + " / " + TX("bag_bag")[0].toLowerCase();
+    info.append(price);
+    line.append(info);
+
+    const side = document.createElement("div"); side.className = "cart-side";
+    const q = document.createElement("div"); q.className = "qty";
+    const minus = document.createElement("button"); minus.type = "button"; minus.textContent = "−"; minus.setAttribute("aria-label", TX("bag_minus")[0]);
+    minus.disabled = x.q <= 1; minus.onclick = () => changeQty(x.k, x.q - 1);
+    const num = document.createElement("span"); num.textContent = String(x.q);
+    const plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+"; plus.setAttribute("aria-label", TX("bag_plus")[0]);
+    plus.disabled = x.q >= CART_MAX_QTY; plus.onclick = () => changeQty(x.k, x.q + 1);
+    q.append(minus, num, plus);
+    const sub = document.createElement("div"); sub.className = "cart-sub"; sub.textContent = rupiah(p.price * x.q);
+    const rm = document.createElement("button"); rm.type = "button"; rm.className = "rm";
+    rm.textContent = TX("bag_remove")[0]; rm.onclick = () => removeLine(x.k);
+    side.append(q, sub, rm);
+    line.append(side);
+    box.append(line);
+
+    const li = document.createElement("li");
+    const left = document.createElement("span"); left.textContent = p.title + " × " + x.q;
+    const right = document.createElement("span"); right.textContent = rupiah(p.price * x.q);
+    li.append(left, right);
+    sum.append(li);
+  });
+  const empty = cart.length === 0;
+  $("order-view").hidden = empty;
+  $("empty-view").hidden = !empty;
+  $("cart-warn").textContent = "";
+  if (bagDropped) { bagDropped = false; setPair($("cart-warn"), TX("bag_gone")); }
+}
+
+function changeQty(k, q) {
+  cart = cart.map(x => x.k === k ? { k: k, q: Math.max(1, Math.min(CART_MAX_QTY, q)) } : x);
+  afterCartChange();
+}
+function removeLine(k) {
+  cart = cart.filter(x => x.k !== k);
+  afterCartChange();
+}
+function afterCartChange() {
+  bagSave();
+  renderCart();
+  update();
+  if (selVill.value) fetchShipping(); else resetShipping("Pilih alamat");
+}
+
+// ----- header and payment details -----
+$("byline").textContent = (CFG.brand || "") + (CFG.author ? " · Penulis: " + CFG.author : "");
+$("bank-name").textContent = CFG.bank.name;
+$("bank-number").textContent = CFG.bank.number;
+$("bank-holder").textContent = CFG.bank.holder;
+$("back-shop").href = CFG.shopUrl || "#";
+$("empty-shop").href = CFG.shopUrl || "#";
+$("th-shop").href = CFG.shopUrl || "#";
+if (CFG.qrisId) {
+  const q = $("qris-img");
+  q.src = "https://lh3.googleusercontent.com/d/" + CFG.qrisId + "=w800";
+  q.hidden = false;
+  $("qris-box").hidden = false;
+  $("qris-download").href = "https://drive.google.com/uc?export=download&id=" + CFG.qrisId;
+  $("pay-tabs").hidden = false;
+}
+// Only one payment method is shown at a time: bank transfer, or QRIS when it is set up
+function selectPay(which) {
+  const useQris = which === "qris" && !!CFG.qrisId;
+  $("bank-box").hidden = useQris;
+  $("qris-box").hidden = !useQris;
+  document.querySelectorAll("#pay-tabs .tab").forEach(b => b.classList.toggle("active", b.dataset.pay === (useQris ? "qris" : "bank")));
+}
+document.querySelectorAll("#pay-tabs .tab").forEach(b => b.addEventListener("click", () => selectPay(b.dataset.pay)));
+selectPay("bank");
+
+// ----- regions -----
+const selProv = $("province"), selCity = $("city"), selDist = $("district"), selVill = $("village");
+let shipping = { fee: null, courier: "", statusText: "Pilih alamat" };
+let shipSeq = 0;
+
+function fillSelect(el, list, placeholder) {
+  el.textContent = "";
+  el.append(new Option(placeholder, ""));
+  list.forEach(item => { const opt = new Option(item.name, item.name); opt.dataset.id = item.id; el.append(opt); });
+  el.disabled = false;
+}
+function resetSelect(el, placeholder) {
+  el.textContent = "";
+  el.append(new Option(placeholder, ""));
+  el.disabled = true;
+}
+function resetShipping(text) {
+  shipping = { fee: null, courier: "", statusText: text };
+  update();
+}
+
+google.script.run
+  .withSuccessHandler(list => fillSelect(selProv, list, "Pilih provinsi · Select province"))
+  .withFailureHandler(() => resetSelect(selProv, "Gagal memuat provinsi — silakan muat ulang halaman"))
+  .getProvinsi();
+
+selProv.addEventListener("change", () => {
+  const opt = selProv.options[selProv.selectedIndex];
+  const id = opt ? opt.dataset.id : "";
+  resetSelect(selCity, "Memuat kota/kabupaten…");
+  resetSelect(selDist, "Pilih kota dahulu · Select city first");
+  resetSelect(selVill, "Pilih kecamatan dahulu · Select district first");
+  resetShipping("Pilih alamat");
+  if (!id) return;
+  google.script.run.withSuccessHandler(list => fillSelect(selCity, list, "Pilih kota / kabupaten · Select city")).getKota(id);
+});
+selCity.addEventListener("change", () => {
+  const opt = selCity.options[selCity.selectedIndex];
+  const id = opt ? opt.dataset.id : "";
+  resetSelect(selDist, "Memuat kecamatan…");
+  resetSelect(selVill, "Pilih kecamatan dahulu · Select district first");
+  resetShipping("Pilih alamat");
+  if (!id) return;
+  google.script.run.withSuccessHandler(list => fillSelect(selDist, list, "Pilih kecamatan · Select district")).getKecamatan(id);
+});
+selDist.addEventListener("change", () => {
+  const opt = selDist.options[selDist.selectedIndex];
+  const id = opt ? opt.dataset.id : "";
+  resetSelect(selVill, "Memuat kelurahan/desa…");
+  resetShipping("Pilih alamat");
+  if (!id) return;
+  google.script.run.withSuccessHandler(list => fillSelect(selVill, list, "Pilih kelurahan / desa · Select village")).getKelurahan(id);
+});
+
+// Shipping for the whole bag, from the server (the total weight decides the price)
+function fetchShipping() {
+  if (!selVill.value || !cart.length) return;
+  const seq = ++shipSeq;
+  resetShipping("Menghitung ongkir J&T…");
+  google.script.run
+    .withSuccessHandler(res => {
+      if (seq !== shipSeq) return;
+      if (!res || res.error || !(res.cost > 0)) {
+        shipping = { fee: null, courier: "", statusText: (res && res.message) || "Gagal menghitung" };
+        update();
+        return;
+      }
+      shipping = { fee: res.cost, courier: res.courier, statusText: rupiah(res.cost) };
+      update();
+    })
+    .withFailureHandler(() => { if (seq === shipSeq) resetShipping("Gagal menghitung"); })
+    .cekOngkirPesanan(selVill.value, selDist.value, selCity.value, encodeCart(cart));
+}
+selVill.addEventListener("change", fetchShipping);
+
+function read() {
+  const f = form.elements;
+  const fullAddress = selVill.value
+    ? `${f.address.value.trim()}, Kel. ${selVill.value}, Kec. ${selDist.value}`
+    : f.address.value.trim();
+  return {
+    name: f.name.value.trim(),
+    email: f.email.value.trim(),
+    phone: f.phone.value.trim(),
+    province: selProv.value,
+    city: selCity.value,
+    district: selDist.value,
+    village: selVill.value,
+    address: fullAddress,
+    cart: encodeCart(cart),
+    shippingFee: shipping.fee
+  };
+}
+
+function problem(d) {
+  if (!cart.length) return TX("bag_empty");
+  if (!d.name) return MSG.name;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return MSG.email;
+  if (d.phone.replace(/\D/g, "").length < 8) return MSG.phone;
+  if (!d.province) return MSG.province;
+  if (!d.city) return MSG.city;
+  if (!d.district) return MSG.district;
+  if (!d.village) return MSG.village;
+  if (!form.elements.address.value.trim()) return MSG.address;
+  if (d.shippingFee === null) return MSG.wait;
+  return null;
+}
+
+function update() {
+  const d = read();
+  const t = totals();
+  $("s-sub").textContent = cart.length ? rupiah(t.subtotal) : "—";
+  $("s-ship").textContent = d.shippingFee === null ? shipping.statusText : rupiah(d.shippingFee);
+  $("s-total").textContent = (cart.length && d.shippingFee !== null) ? rupiah(t.subtotal + d.shippingFee) : "—";
+}
+form.addEventListener("input", update);
+form.addEventListener("change", update);
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const d = read();
+  const msg = problem(d);
+  if (msg) { $("warn").textContent = ""; setMsg($("warn"), msg, msg); return; }
+  $("warn").textContent = "";
+  setBusy(true);
+  google.script.run
+    .withSuccessHandler(res => { clearBag(); showDone(res); })
+    .withFailureHandler(err => {
+      setBusy(false);
+      const detail = err && err.message ? err.message : "";
+      setMsg($("warn"), "Gagal mengirim pesanan: " + (detail || "coba lagi."), "Could not send the order: " + (detail || "please try again."));
+    })
+    .submitOrder(d);
+});
+
+function clearBag() {
+  cart = [];
+  bagSave();
+  renderCart();
+}
+
+function setBusy(on) {
+  $("submit").disabled = on;
+  if (on) setPair($("submit"), MSG.sending); else applyWording(), $("submit").disabled = false;
+}
+
+function savePending(res) { try { localStorage.setItem(PENDING_KEY, JSON.stringify({ orderId: res.orderId, email: res.email })); } catch (_) {} }
+function loadPending() { try { return JSON.parse(localStorage.getItem(PENDING_KEY) || "null"); } catch (_) { return null; } }
+function clearPending() { try { localStorage.removeItem(PENDING_KEY); } catch (_) {} }
+
+// Payment step for an order waiting for payment
+function showDone(res) {
+  $("email-loading").hidden = true;
+  currentOrder = res;
+  setBusy(false);
+  $("order-view").hidden = true;
+  $("empty-view").hidden = true;
+  $("resume-link").hidden = true;
+  $("resume-box").hidden = true;
+  $("pending-banner").hidden = true;
+  savePending(res);
+  $("done").hidden = false;
+  $("pay-part").hidden = false;
+  $("thanks").hidden = true;
+  $("done-id").textContent = res.orderId;
+  $("done-total").textContent = res.total;
+  $("qris-total").textContent = res.total;
+  window.scrollTo(0, 0);
+}
+let currentOrder = null;
+
+function showThanks() {
+  setPair($("th-title"), TX("thanks_title"));
+  $("th-email").textContent = currentOrder.email;
+  $("pay-part").hidden = true;
+  $("thanks").hidden = false;
+  $("th-track").onclick = () => openTrack(currentOrder.orderId, currentOrder.email, true);
+  window.scrollTo(0, 0);
+}
+
+$("proof-btn").addEventListener("click", () => {
+  const warn = $("proof-warn");
+  const file = $("proof").files[0];
+  warn.textContent = "";
+  if (!file) { setPair(warn, MSG.proofMissing); return; }
+  if (!["image/jpeg", "image/png", "application/pdf"].includes(file.type)) { setPair(warn, MSG.proofType); return; }
+  if (file.size > 5 * 1024 * 1024) { setPair(warn, MSG.proofSize); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const base64 = String(reader.result).split(",")[1];
+    const btn = $("proof-btn");
+    btn.disabled = true;
+    setPair(btn, MSG.sending);
+    google.script.run
+      .withSuccessHandler(() => { clearPending(); showThanks(); })
+      .withFailureHandler(err => {
+        btn.disabled = false;
+        applyWording();
+        const detail = err && err.message ? err.message : "";
+        setMsg(warn, "Gagal mengirim bukti: " + (detail || "coba lagi."), "Could not send the proof: " + (detail || "please try again."));
+      })
+      .submitProof(currentOrder.orderId, currentOrder.email, file.name, file.type, base64);
+  };
+  reader.readAsDataURL(file);
+});
+
+$("resume-open").addEventListener("click", () => {
+  const box = $("resume-box");
+  box.hidden = !box.hidden;
+  $("resume-open").setAttribute("aria-expanded", String(!box.hidden));
+});
+
+// Resume: an unpaid order opens its payment step; any other order is looked up on the Shop tab
+function openPayment(r, email) {
+  showTab("order");
+  showDone({ orderId: r.orderId, total: r.total, email: email, name: r.name });
+}
+$("resume-btn").addEventListener("click", () => {
+  const id = $("resume-id").value.trim();
+  const email = $("resume-email").value.trim();
+  const warn = $("resume-warn");
+  warn.textContent = "";
+  if (!id || !email) { setPair(warn, TX("msg_fillTrack")); return; }
+  const btn = $("resume-btn");
+  btn.disabled = true;
+  setPair(btn, TX("msg_checking"));
+  google.script.run
+    .withSuccessHandler(r => {
+      btn.disabled = false;
+      setPair(btn, MSG.resumeGo);
+      if (!r || !r.found) { setPair(warn, TX("msg_notFound")); return; }
+      if (r.status === "Menunggu pembayaran") openPayment(r, email);
+      else openTrack(id, email, true);
+    })
+    .withFailureHandler(err => {
+      btn.disabled = false;
+      setPair(btn, MSG.resumeGo);
+      const detail = err && err.message ? err.message : "";
+      setMsg(warn, "Gagal mengecek: " + (detail || "coba lagi."), "Could not check: " + (detail || "please try again."));
+    })
+    .getOrderStatus(id, email);
+});
+
+$("copy-btn").addEventListener("click", async () => {
+  const btn = $("copy-btn");
+  try {
+    await navigator.clipboard.writeText(CFG.bank.number);
+    btn.textContent = MSG.copied[0] + " / " + MSG.copied[1];
+  } catch (_) {
+    const r = document.createRange();
+    r.selectNodeContents($("bank-number"));
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+    btn.textContent = MSG.copyManual[0] + " / " + MSG.copyManual[1];
+  }
+  setTimeout(() => (btn.textContent = MSG.copy[0]), 1600);
+});
+
+// An unpaid order made in this browser: one tap back to payment (the server confirms it)
+const saved = loadPending();
+if (saved && saved.orderId && saved.email) {
+  google.script.run
+    .withSuccessHandler(r => {
+      if (r && r.found && r.status === "Menunggu pembayaran") {
+        $("pending-id").textContent = r.orderId;
+        $("pending-go").onclick = () => openPayment(r, saved.email);
+        $("pending-banner").hidden = false;
+      } else {
+        clearPending();
+      }
+    })
+    .getOrderStatus(saved.orderId, saved.email);
+}
+
+// ----- Tabs: Keranjang & pembayaran · Lacak pesanan · Tanya -----
+const PANES = { order: "pane-order", track: "pane-track", ask: "pane-ask" };
+const both = p => (p[1] && p[1] !== p[0]) ? p[0] + " · " + p[1] : p[0];
+function showTab(name) {
+  document.querySelectorAll("#main-tabs .tab").forEach(b => {
+    const on = b.dataset.main === name;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+  Object.keys(PANES).forEach(k => { $(PANES[k]).hidden = k !== name; });
+  $("email-loading").hidden = true;
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("#main-tabs .tab").forEach(b => b.addEventListener("click", () => showTab(b.dataset.main)));
+
+const TRACK_STEPS = [["Pesanan diterima", "Order received"], ["Pembayaran terverifikasi", "Payment verified"], ["Sedang dikemas", "Being packed"], ["Sudah dikirim", "Shipped"]];
+const TRACK_FLOW = {
+  "Menunggu pembayaran": ["flow_wait_title", "flow_wait_desc", 1],
+  "Bukti transfer diterima": ["flow_proof_title", "flow_proof_desc", 2],
+  "Lunas": ["flow_packed_title", "flow_packed_desc", 3],
+  "Dikirim": ["flow_shipped_title", "flow_shipped_desc", 4]
+};
+const ASK_MSG = {
+  name: ["Mohon isi nama Anda.", "Please enter your name."],
+  question: ["Mohon tuliskan pertanyaan Anda terlebih dahulu.", "Please write your question first."]
+};
+const looksLikeEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+let trackedOrder = null; // the order last found in the Lacak tab (for its payment button)
+
+// Indonesian on the first line, English in a smaller muted line below it (emoji only once, from the Indonesian text)
+const noEmoji = t => String(t).replace(/\s*(?:\p{Extended_Pictographic}\uFE0F?)+/gu, "").trim();
+function setBilingual(el, id, en) {
+  el.textContent = "";
+  const a = document.createElement("span"); a.textContent = id;
+  const b = document.createElement("span"); b.className = "en"; b.textContent = noEmoji(en);
+  el.append(a, b);
+}
+
+function renderTrack(r, email) {
+  trackedOrder = { r: r, email: email };
+  const f = TRACK_FLOW[r.status] || TRACK_FLOW["Menunggu pembayaran"];
+  const first = clean(r.name).split(/\s+/)[0] || "";
+  const g = first ? TX("track_greet").map(x => x.split("{name}").join(first)) : TX("track_greet_anon");
+  setBilingual($("sd-tr-greet"), g[0], g[1]);
+  const ti = TX(f[0]), de = TX(f[1]);
+  setBilingual($("sd-tr-title"), ti[0], ti[1]);
+  setBilingual($("sd-tr-desc"), de[0], de[1]);
+  const list = $("sd-tr-steps");
+  list.textContent = "";
+  TRACK_STEPS.forEach((st, i) => {
+    const n = i + 1;
+    const done = n < f[2] || f[2] === 4;
+    const now = !done && n === f[2];
+    const li = document.createElement("li");
+    li.className = "sd-step" + (done ? " done" : "") + (now ? " now" : "");
+    const dot = document.createElement("span"); dot.className = "sd-dot"; dot.textContent = done ? "✓" : String(n);
+    const label = document.createElement("span"); setBilingual(label, st[0], st[1]);
+    li.append(dot, label);
+    list.append(li);
+  });
+  $("sd-tr-info").textContent = r.edition + " · " + r.qty + " · " + r.total + "\n" + r.address;
+  $("sd-tr-info").style.whiteSpace = "pre-line";
+  $("sd-tr-resi").textContent = r.resi ? (r.courier || "") + " · " + r.resi : "";
+  const courier = $("sd-tr-courier");
+  courier.hidden = !r.trackingUrl;
+  courier.href = r.trackingUrl || "#";
+  courier.textContent = r.courier || "";
+  $("sd-tr-pay").hidden = r.status !== "Menunggu pembayaran";
+  $("sd-track-result").hidden = false;
+}
+$("sd-tr-pay").addEventListener("click", () => { if (trackedOrder) openPayment(trackedOrder.r, trackedOrder.email); });
+
+$("sd-track-btn").addEventListener("click", () => {
+  const id = clean($("sd-track-id").value), email = clean($("sd-track-email").value).toLowerCase();
+  const warn = $("sd-track-warn");
+  warn.textContent = "";
+  $("sd-track-result").hidden = true;
+  if (!id || !email) { setPair(warn, TX("msg_fillTrack")); return; }
+  const btn = $("sd-track-btn");
+  btn.disabled = true;
+  setPair(btn, TX("msg_checking"));
+  google.script.run
+    .withSuccessHandler(r => {
+      btn.disabled = false;
+      setPair(btn, TX("msg_checkStatus"));
+      if (!r || !r.found) { setPair(warn, TX("msg_notFound")); return; }
+      renderTrack(r, email);
+    })
+    .withFailureHandler(err => {
+      btn.disabled = false;
+      setPair(btn, TX("msg_checkStatus"));
+      const detail = err && err.message ? err.message : "";
+      setMsg(warn, "Gagal mengecek: " + (detail || "coba lagi."), "Could not check: " + (detail || "please try again."));
+    })
+    .getOrderStatus(id, email);
+});
+
+$("sd-ask-btn").addEventListener("click", () => {
+  const name = clean($("sd-ask-name").value), email = clean($("sd-ask-email").value).toLowerCase();
+  const orderId = clean($("sd-ask-id").value), question = clean($("sd-ask-q").value);
+  const warn = $("sd-ask-warn");
+  warn.textContent = "";
+  if (!name) { setPair(warn, ASK_MSG.name); return; }
+  if (!looksLikeEmail(email)) { setPair(warn, MSG.email); return; }
+  if (question.length < 5) { setPair(warn, ASK_MSG.question); return; }
+  const btn = $("sd-ask-btn");
+  btn.disabled = true;
+  google.script.run
+    .withSuccessHandler(() => {
+      $("sd-ask-form").hidden = true;
+      $("sd-ask-done").hidden = false;
+    })
+    .withFailureHandler(err => {
+      btn.disabled = false;
+      const detail = err && err.message ? err.message : "";
+      setMsg(warn, "Gagal mengirim: " + (detail || "coba lagi."), "Could not send: " + (detail || "please try again."));
+    })
+    .submitQuestion({ name: name, email: email, orderId: orderId, question: question });
+});
+
+// Opens the Lacak tab, filled in; auto runs the check when the order number and email are known
+function openTrack(o, e, auto) {
+  showTab("track");
+  if (o) { $("sd-track-id").value = o; $("sd-ask-id").value = o; }
+  if (e) { $("sd-track-email").value = e; $("sd-ask-email").value = e; }
+  if (auto && o && e) $("sd-track-btn").click();
+}
+// Opens the Tanya tab, filled in
+function openAsk(o, e) {
+  showTab("ask");
+  if (o) $("sd-ask-id").value = o;
+  if (e) $("sd-ask-email").value = e;
+}
+
+// Links from emails: "tanya" opens the Tanya tab, "track" the Lacak tab, and a payment link the payment step (if unpaid)
+// The payment link covers the page until the order is loaded, so the empty bag does not flash first
+if (PRE.o && PRE.e && !PRE.v) $("email-loading").hidden = false;
+renderCart();
+update();
+if (PRE.v === "tanya") {
+  openAsk(PRE.o, PRE.e);
+} else if (PRE.v === "track") {
+  openTrack(PRE.o, PRE.e, true);
+} else if (PRE.o && PRE.e) {
+  google.script.run
+    .withSuccessHandler(r => {
+      if (r && r.found && r.status === "Menunggu pembayaran") {
+        showDone({ orderId: r.orderId, total: r.total, email: PRE.e, name: r.name });
+      } else {
+        openTrack(PRE.o, PRE.e, true);
+      }
+    })
+    .withFailureHandler(() => openTrack(PRE.o, PRE.e, false))
+    .getOrderStatus(PRE.o, PRE.e);
+}
+
+// Preview in the spreadsheet dialog (Atur tulisan): the payment or thank-you step with sample data
+if (CFG.preview === "pay") showDone({ orderId: "PO-20261203-CONTOH", total: "Rp257.000", email: "contoh@email.com", name: "Sari Dewi" });
+if (CFG.preview === "thanks") { showDone({ orderId: "PO-20261203-CONTOH", total: "Rp257.000", email: "contoh@email.com", name: "Sari Dewi" }); showThanks(); }
+})();
+</script>
+</body>
+</html>
